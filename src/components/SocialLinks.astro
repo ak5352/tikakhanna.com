@@ -1,0 +1,12 @@
+---
+import { site } from '../content';
+import Icon from './Icon.astro';
+---
+
+{
+  site.links.map(({ label, icon, url }) => (
+    <a href={url} target="_blank" rel="me noopener" aria-label={label}>
+      <Icon name={icon} />
+    </a>
+  ))
+}

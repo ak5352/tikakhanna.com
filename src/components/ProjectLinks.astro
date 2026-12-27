@@ -1,0 +1,44 @@
+---
+import { site, type Project } from '../content';
+import Icon from './Icon.astro';
+
+interface Props {
+  project: Project;
+  /** Adds a button to the project's page, for the card on the home page. */
+  withPage?: boolean;
+}
+
+const { project, withPage = false } = Astro.props;
+const { slug, name, url, repo, contact } = project;
+---
+
+{
+  (withPage || url || repo || contact) && (
+    <div class="links">
+      {withPage && (
+        <a class="button" href={`/projects/${slug}/`} aria-label={`See project, ${name}`}>
+          See project
+          <Icon name="arrow-right" />
+        </a>
+      )}
+      {url && (
+        <a class="button solid" href={url} target="_blank" rel="noopener" aria-label={`Visit ${name}`}>
+          <Icon name="arrow-up-right-from-square" />
+          Visit
+        </a>
+      )}
+      {repo && (
+        <a class="button" href={repo} target="_blank" rel="noopener" aria-label={`Source code of ${name}`}>
+          <Icon name="github" />
+          Code
+        </a>
+      )}
+      {contact && (
+        <a class="button solid" href={`mailto:${site.contactEmail}`}>
+          <Icon name="envelope" />
+          {contact}
+        </a>
+      )}
+    </div>
+  )
+}

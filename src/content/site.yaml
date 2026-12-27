@@ -1,0 +1,56 @@
+name: Tika Khanna
+fullName: Avantika Khanna
+jobTitle: Software Engineer
+location:
+  city: London
+  countryCode: GB
+
+# The top of the page shows one of these at random on each load, and a different one than on the load before
+avatars:
+  - ../assets/avatars/pink-sweatshirt.svg
+  - ../assets/avatars/cake.svg
+  - ../assets/avatars/tea.svg
+  - ../assets/avatars/book.svg
+  - ../assets/avatars/headphones.svg
+
+# Typed out one after the other under the name, after "I'm a", or "I'm an" before a vowel
+roles:
+  - Software Engineer
+  - Budding Historian
+  - Data Detective
+  - Bookworm
+  - Reliability Engineer
+  - Game Maker
+  - Lifelong Learner
+  - Tea Enthusiast
+  - Archive Explorer
+  - Bass Guitarist in Training
+
+about:
+  title: About Me
+  greeting: Hello! My name is Avantika Khanna, though I go by Tika.
+  text: >-
+    I'm a software engineer in London, and I spend my days working out why very big systems break and how
+    to stop it happening again. I'm just as nosy about people, especially the ordinary ones who lived a few
+    hundred years ago. Put me in a teashop with a good history book and I'll be there until closing time.
+    I'm also learning bass guitar, slowly and loudly, and still waiting for a band brave enough to have me.
+    If you have a book to recommend or strong opinions about tea, we'll get along just fine!
+
+# icon is the name of a file in src/icons
+links:
+  - label: LinkedIn
+    icon: linkedin
+    url: https://www.linkedin.com/in/tika-khanna-6a0958b5/
+  - label: Medium
+    icon: medium
+    url: https://medium.com/@ak5352
+
+# Where the "get in touch" buttons of projects go
+contactEmail: contact@tikakhanna.com
+
+seo:
+  title: Tika Khanna | Software Engineer
+  description: >-
+    Portfolio of Avantika (Tika) Khanna, a Software Engineer focused on reliable and scalable
+    distributed systems.
+  analyticsId: G-Q84TZ7QMK9

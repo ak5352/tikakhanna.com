@@ -1,0 +1,43 @@
+title: What makes me tick
+items:
+  - name: Reliability Engineering
+    icon: ../assets/passions/reliability-engineering.svg
+    text: >-
+      I enjoy understanding how complex systems behave, how they fail, and how thoughtful engineering can
+      make them more resilient, sustainable and dependable.
+  - name: Historical Research
+    icon: ../assets/passions/historical-research.svg
+    text: >-
+      From medieval societies to twentieth-century Europe, I'm fascinated by the lives of ordinary people,
+      and of the women left out of the textbooks. Give me an old parish register or diary and I'm happy for
+      hours.
+  - name: Data & Discovery
+    icon: ../assets/passions/data-and-discovery.svg
+    text: >-
+      Whether I'm investigating production incidents or exploring nineteenth-century census records, I love
+      uncovering patterns and piecing together stories from data.
+  - name: Teaching & Learning
+    icon: ../assets/passions/teaching-and-learning.svg
+    text: >-
+      I enjoy making complicated concepts approachable, sharing knowledge with others, and continually
+      challenging myself to learn something new.
+  - name: Literature
+    icon: ../assets/passions/literature.svg
+    text: >-
+      I always have a book on the go, usually with a cup of tea next to it. Ask me about my favorites and
+      you may be there for a while!
+  - name: Game Storytelling
+    icon: ../assets/passions/game-storytelling.svg
+    text: >-
+      I love games where your choices change who you become, and I'm working on one about memory and the
+      things people would rather forget.
+  - name: Music & Bass Guitar
+    icon: ../assets/passions/bass-guitar.svg
+    text: >-
+      A lover of heavy riffs, melancholic melodies and the occasional musical. I'm learning bass guitar, one
+      riff at a time, with dreams of playing in a band someday.
+  - name: Art & Creativity
+    icon: ../assets/passions/art-and-creativity.svg
+    text: >-
+      I've been drawing for as long as I can remember. I enjoy experimenting with illustration, design and
+      different ways of bringing ideas to life.

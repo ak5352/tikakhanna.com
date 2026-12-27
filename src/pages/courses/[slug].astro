@@ -1,0 +1,76 @@
+---
+import CourseProvider from '../../components/CourseProvider.astro';
+import Icon from '../../components/Icon.astro';
+import { courses, type Course } from '../../content';
+import Detail from '../../layouts/Detail.astro';
+import { courseGraph } from '../../schema';
+
+export function getStaticPaths() {
+  return courses.map((course) => ({ params: { slug: course.slug }, props: { course } }));
+}
+
+interface Props {
+  course: Course;
+}
+
+const { course } = Astro.props;
+const { name, provider, description, seoDescription, details, url, works, note } = course;
+
+const home = new URL('/', Astro.site).href;
+const page = new URL(`/courses/${course.slug}/`, Astro.site).href;
+---
+
+<Detail
+  name={name}
+  description={description}
+  seoDescription={seoDescription}
+  details={details}
+  graph={courseGraph(home, page, course)}
+  section="courses"
+>
+  <CourseProvider slot="eyebrow" course={course} />
+  {
+    url && (
+      <div class="links">
+        <a class="button" href={url} target="_blank" rel="noopener">
+          <Icon name="arrow-up-right-from-square" />
+          Course at {provider}
+        </a>
+      </div>
+    )
+  }
+  {
+    works.length > 0 && (
+      <section class="works" id="coursework">
+        <h2>Coursework</h2>
+        {works.map((work) => (
+          <article class="card">
+            <div class="card-body">
+              {(work.type || work.dates) && (
+                <div class="eyebrow">{[work.type, work.dates].filter(Boolean).join(', ')}</div>
+              )}
+              <h3>{work.title}</h3>
+              <p>{work.description}</p>
+              {work.topics.length > 0 && (
+                <ul class="tags">
+                  {work.topics.map((topic) => (
+                    <li>{topic}</li>
+                  ))}
+                </ul>
+              )}
+              {work.url && (
+                <div class="links">
+                  <a class="button" href={work.url} target="_blank" rel="noopener" aria-label={`Read ${work.title}`}>
+                    <Icon name="arrow-up-right-from-square" />
+                    Read
+                  </a>
+                </div>
+              )}
+            </div>
+          </article>
+        ))}
+        {note && <p class="works-note">{note}</p>}
+      </section>
+    )
+  }
+</Detail>

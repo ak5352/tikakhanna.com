@@ -1,0 +1,36 @@
+---
+import { site } from '../content';
+import Icon from './Icon.astro';
+import SocialLinks from './SocialLinks.astro';
+
+const avatars = site.avatars.map(({ src }) => src);
+---
+
+<section class="hero" id="home">
+  <div class="hero-avatar">
+    <img src={avatars[0]} alt={`Cartoon portrait of ${site.name}`} width="200" height="200" fetchpriority="high" />
+    {/* Inline, so the picture is chosen before the first paint. The last pick is kept to avoid repeats. */}
+    <script is:inline define:vars={{ avatars }}>
+      const img = document.querySelector('.hero-avatar img');
+      let last = null;
+      try {
+        last = localStorage.getItem('avatar');
+      } catch {}
+      const others = avatars.filter((src) => src !== last);
+      const src = others[Math.floor(Math.random() * others.length)] ?? avatars[0];
+      img.src = src;
+      try {
+        localStorage.setItem('avatar', src);
+      } catch {}
+    </script>
+  </div>
+  <h1>{site.name}</h1>
+  <p class="subtitle">I'm <span class="role-article">{/^[aeiou]/i.test(site.roles[0]) ? 'an' : 'a'}</span> <span class="role-wrapper"><span class="role-text" data-roles={JSON.stringify(site.roles)}>{site.roles[0]}</span><span class="role-cursor" aria-hidden="true">|</span></span></p>
+  <div class="social-links">
+    <SocialLinks />
+  </div>
+  <a href="#about" class="scroll-down">
+    Scroll Down
+    <Icon name="chevron-down" />
+  </a>
+</section>

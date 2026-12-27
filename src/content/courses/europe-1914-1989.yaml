@@ -1,0 +1,77 @@
+order: 1
+name: "Europe 1914-1989: war, peace, modernity"
+provider: The Open University
+code: A327
+result: Distinction
+dates: 2025 - 2026
+description: >-
+  My studies explored the political, social and cultural transformations of twentieth-century Europe, with
+  a particular interest in the relationship between political power and everyday life.
+
+# Shown in search results, which cut off after about 160 characters
+seoDescription: >-
+  The political, social and cultural transformations of twentieth-century Europe, studied with The Open
+  University as module A327.
+
+# Shown on the course's page, with an empty line between paragraphs
+details: >-
+  The module goes from the causes of the First World War through the political crises of the interwar
+  years and the Second World War to the Cold War and the reunification of Germany. It also looks at how
+  historians have studied the period.
+
+  The module carries 60 credits at the level of the final year of a degree.
+
+url: https://www.open.ac.uk/library/digital-archive/module/xcri:A327
+
+# The works done on the course, shown in this order. "type", "dates", "topics" and "url" can be added to a
+# work, and "url" links to it.
+works:
+  - title: The Origins of the First World War
+    description: >-
+      An exploration of the origins of the First World War, historical interpretations of the conflict and
+      the role of public opinion in 1914, with an emphasis on critical source analysis.
+    topics:
+      - Political history
+      - Historiography
+  - title: "Beyond the Battlefield: Civilian Experiences of War"
+    description: >-
+      A study of the social and human dimensions of the First World War, with particular attention to
+      civilian experiences in Germany and Belgium.
+    topics:
+      - Social history
+      - War and society
+  - title: "Broadcasting the War: Radio, Cinema and Propaganda"
+    description: >-
+      An exploration of mass communication, wartime propaganda and the relationship between media and
+      political power in Britain and Nazi Germany during the Second World War.
+    topics:
+      - Media history
+      - Political history
+  - title: "Across the Iron Curtain: Culture and Everyday Life"
+    description: >-
+      A study of the intersection of political ideology, material culture and everyday life in Eastern and
+      Western Europe during the Cold War.
+    topics:
+      - Cultural history
+      - Social history
+  - title: "The Unravelling of Communism: Eastern Europe in 1989"
+    description: >-
+      An exploration of political, religious and economic change in late twentieth-century Eastern Europe,
+      with a comparative focus on Poland and East Germany.
+    topics:
+      - Political history
+      - Comparative history
+  - title: "Beyond the Ballot: Women’s Rights and Autonomy in Twentieth-Century Europe"
+    description: >-
+      A comparative study of the changing political, legal, economic and social status of women in Britain,
+      France and Germany, exploring the relationship between warfare, modernity, gender roles and female
+      autonomy.
+    topics:
+      - Women’s history
+      - Gender studies
+      - Comparative history
+
+# Shown in small print below the works
+note: >-
+  These descriptions reflect areas of academic study undertaken during my time at The Open University.
+  Original assessed coursework and restricted teaching materials are not reproduced.

@@ -1,0 +1,31 @@
+---
+import About from '../components/About.astro';
+import Courses from '../components/Courses.astro';
+import Experience from '../components/Experience.astro';
+import Footer from '../components/Footer.astro';
+import Hero from '../components/Hero.astro';
+import Passions from '../components/Passions.astro';
+import Projects from '../components/Projects.astro';
+import Sidebar from '../components/Sidebar.astro';
+import { courses, projects, site } from '../content';
+import Base from '../layouts/Base.astro';
+import { homeGraph } from '../schema';
+
+const home = new URL('/', Astro.site).href;
+const avatar = new URL('/avatar.png', Astro.site).href;
+---
+
+<Base title={site.seo.title} description={site.seo.description} graph={homeGraph(home, avatar)}>
+  <Sidebar />
+  <div class="main-content">
+    <main>
+      <Hero />
+      <About />
+      <Passions />
+      <Experience />
+      {courses.length > 0 && <Courses />}
+      {projects.length > 0 && <Projects />}
+    </main>
+    <Footer />
+  </div>
+</Base>

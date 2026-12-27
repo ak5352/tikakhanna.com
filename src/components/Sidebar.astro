@@ -1,0 +1,47 @@
+---
+import { courses, experience, passions, projects, site } from '../content';
+import Icon from './Icon.astro';
+import SocialLinks from './SocialLinks.astro';
+
+interface Props {
+  active?: string;
+}
+
+const { active = 'home' } = Astro.props;
+
+const nav = [
+  { id: 'home', label: 'Home', icon: 'house' },
+  { id: 'about', label: site.about.title, icon: 'user' },
+  { id: 'passions', label: passions.title, icon: 'heart' },
+  { id: 'experience', label: experience.title, icon: 'briefcase' },
+  ...(courses.length ? [{ id: 'courses', label: 'Courses', icon: 'graduation-cap' }] : []),
+  ...(projects.length ? [{ id: 'projects', label: 'Projects', icon: 'laptop-code' }] : []),
+];
+---
+
+<button class="menu-toggle" aria-label="Toggle menu">
+  <span></span>
+  <span></span>
+  <span></span>
+</button>
+
+<div class="sidebar-overlay"></div>
+
+<nav class="sidebar">
+  <a href="/#home" class="logo">{site.name}</a>
+  <ul class="nav-links">
+    {
+      nav.map(({ id, label, icon }) => (
+        <li>
+          <a href={`/#${id}`} class:list={{ active: id === active }}>
+            <Icon name={icon} />
+            {label}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+  <div class="sidebar-footer">
+    <SocialLinks />
+  </div>
+</nav>

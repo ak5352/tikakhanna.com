@@ -1,0 +1,45 @@
+name: Who I Became
+date: 2026-12-24
+description: >-
+  A story game in pixel art about a shadow that wakes in a house in the snow, without a name or a face,
+  and becomes someone through the choices of the player.
+
+# Shown on the project's page, with an empty line between paragraphs. Keeps the twists of the story out.
+details: >-
+  The shadow travels from the house into a snowed-in land, where a village burns the memories that people
+  have sold in its lanterns. The story is about memory and guilt, and about what people give up when they
+  choose to forget.
+
+  The game does not score the choices or call them right or wrong. The people along the way show who the
+  figure has become, through how close they walk, whether they trust it and what they say to it. The figure
+  also fills in from place to place, from a shadow to a person with a face, clothes and colors that come
+  from how it was played.
+
+  The tone is eerie and sad, with some humor from a moth who flirts with lamps. The player can't die, and
+  the puzzles reward looking around. The game is planned at about two hours, and four of its five chapters
+  are built.
+
+  It is made in Godot 4 with GDScript. The characters, rooms and menus are drawn in code at 320 by 180
+  pixels, and the sound effects are generated from sine waves and noise. The music is a waltz for music box
+  written in Python with NumPy. The game runs in the browser as WebAssembly, with touch controls for phones
+  in JavaScript.
+
+  The game is still being made and isn't open to the public yet. Get in touch if you'd like to play it.
+
+image: ../../assets/who-i-became/village.png
+imageAlt: A tall man in a long coat lights a street lamp in a snowy village at night, watched by the shadow, a girl and a moth
+screenshots:
+  - image: ../../assets/who-i-became/title.png
+    alt: The title screen, with a shadow walking through the snow in front of a house with a lit window
+  - image: ../../assets/who-i-became/garden.png
+    alt: The frozen garden, where a girl called Wren says she isn't allowed out when it snows
+  - image: ../../assets/who-i-became/choice.png
+    alt: A choice in the village, asking what to tell an old woman who is waiting for her son
+  - image: ../../assets/who-i-became/forest.png
+    alt: A forest hung with coats, where a moth called Wick says they ran out of branches a long time ago
+tags:
+  - Godot
+  - GDScript
+  - Python
+  - WebAssembly
+contact: Get in touch to play

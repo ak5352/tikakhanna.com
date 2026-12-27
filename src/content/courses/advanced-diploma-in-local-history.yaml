@@ -1,0 +1,47 @@
+order: 2
+name: Advanced Diploma in Local History
+provider: University of Oxford
+result: In Progress
+# dates: 2025 - 2026
+description: >-
+  Training in researching local, regional and social history, from working with original sources to
+  building databases of historical records, with an independent research project at the end.
+
+# Shown in search results, which cut off after about 160 characters
+seoDescription: >-
+  Training in researching local, regional and social history, studied online with the University of
+  Oxford.
+
+# Shown on the course's page, with an empty line between paragraphs
+details: >-
+  The first module covers the methods of local history, such as finding primary and secondary sources,
+  weighing evidence, using personal testimony and working with statistics. The second is on databases for
+  historians, with records from Liverpool between 1650 and 1750, the market town of Woodstock in the 17th
+  century and the Old Bailey in London.
+
+  The course is taught online over a year at the level of the final year of a degree, and ends in a longer
+  piece of historical writing that uses data analysis.
+
+url: https://lifelong-learning.ox.ac.uk/courses/undergraduate-advanced-diploma-in-local-history/
+
+# The works done on the course, shown in this order. "type", "topics" and "url" can be added to a work, and
+# "url" links to it.
+works:
+  - title: Poverty and the English Workhouse
+    dates: 2026
+    description: An examination of institutional poor relief and the experiences of its inhabitants.
+    topics:
+      - Local and social history
+  - title: Affection and Family Life in Early Modern England
+    dates: 2026
+    description: >-
+      Exploring historical debates surrounding familial affection through personal testimony and Thomas
+      Turner's diary.
+    topics:
+      - Family history
+      - Historiography
+
+# Shown in small print below the works
+note: >-
+  These descriptions reflect areas of academic study undertaken during my time at the University of Oxford.
+  Original assessed coursework and restricted teaching materials are not reproduced.

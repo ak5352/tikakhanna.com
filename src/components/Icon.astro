@@ -1,0 +1,15 @@
+---
+import type { SvgComponent } from 'astro/types';
+
+interface Props {
+  name: string;
+}
+
+const icons = import.meta.glob<{ default: SvgComponent }>('../icons/*.svg', { eager: true });
+
+const { name } = Astro.props;
+const Svg = icons[`../icons/${name}.svg`]?.default;
+if (!Svg) throw new Error(`No icon at src/icons/${name}.svg`);
+---
+
+<Svg class="icon" fill="currentColor" aria-hidden="true" />

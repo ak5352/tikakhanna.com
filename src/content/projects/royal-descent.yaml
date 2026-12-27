@@ -1,0 +1,32 @@
+name: The Royal Descent
+date: 2026-06-14
+description: >-
+  An interactive scroll of the kings and queens of England and Britain, from Egbert of Wessex in 802
+  to Charles III, drawn after medieval genealogical rolls. A reign can be opened to read about it, and
+  the seal between two reigns shows how the rulers were related and how the crown changed hands.
+
+# Shown in search results, which cut off after about 160 characters
+seoDescription: >-
+  An interactive scroll of the kings and queens of England and Britain, from Egbert of Wessex in 802
+  to Charles III, drawn after medieval genealogical rolls.
+
+# Shown on the project's page, with an empty line between paragraphs
+details: >-
+  The line of rulers can be read in two ways. The Scroll shows the reigns one after the other, grouped
+  by royal house, with a short note on each ruler. The Succession adds a seal between two reigns, and
+  its color runs from green for a child following a parent to red for a ruler without a blood tie to
+  the one before.
+
+  Opening a seal tells how the crown passed, whether by inheritance, election, conquest, civil war or a
+  settlement in Parliament. The shields at the side of the page jump to a royal house.
+
+  The vine, the flowers in the margins and the shields are drawn in code as SVG, and GSAP animates the
+  scroll as the page moves.
+
+image: ../../assets/royal-descent.jpg
+imageAlt: Cards for Egbert and Æthelwulf of Wessex on either side of a vine, with a seal between the two reigns
+tags:
+  - JavaScript
+  - SVG
+  - GSAP
+url: https://kings.tikakhanna.com/

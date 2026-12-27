@@ -1,0 +1,14 @@
+---
+import type { Course } from '../content';
+
+interface Props {
+  course: Course;
+}
+
+const { provider, code, dates, result } = Astro.props.course;
+---
+
+<div class="eyebrow">
+  <span>{[provider, code].filter(Boolean).join(', ')}{dates && <>, <span class="dates">{dates}</span></>}</span>
+  {result && <span class="result">{result}</span>}
+</div>

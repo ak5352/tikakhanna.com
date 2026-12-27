@@ -1,0 +1,23 @@
+---
+import { Image } from 'astro:assets';
+import { passions } from '../content';
+---
+
+<section class="passions" id="passions">
+  <div class="container">
+    <h2 class="section-title fade-in">{passions.title}</h2>
+    <div class="passions-grid">
+      {
+        passions.items.map(({ name, icon, text }) => (
+          <div class="passion-card fade-in">
+            <div class="passion-icon">
+              <Image src={icon} alt="" />
+            </div>
+            <h3>{name}</h3>
+            <p>{text}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

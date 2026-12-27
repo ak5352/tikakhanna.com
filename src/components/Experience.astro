@@ -1,0 +1,22 @@
+---
+import { experience } from '../content';
+---
+
+<section class="experience" id="experience">
+  <div class="container">
+    <h2 class="section-title fade-in">{experience.title}</h2>
+    <div class="timeline">
+      {
+        experience.items.map(({ dates, organization, role }) => (
+          <div class="timeline-item">
+            <div class="timeline-content">
+              <div class="timeline-date">{dates}</div>
+              <h3 class="timeline-title">{organization}</h3>
+              <div class="timeline-subtitle">{role}</div>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

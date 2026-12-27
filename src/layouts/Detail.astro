@@ -1,0 +1,43 @@
+---
+import Footer from '../components/Footer.astro';
+import Sidebar from '../components/Sidebar.astro';
+import { site } from '../content';
+import Base from './Base.astro';
+
+interface Props {
+  name: string;
+  description: string;
+  seoDescription?: string;
+  details?: string;
+  graph: object[];
+  image?: string;
+  imageAlt?: string;
+  /** Id of the part of the home page this belongs to, highlighted in the menu. */
+  section: string;
+}
+
+const { name, description, seoDescription, details, graph, image, imageAlt, section } = Astro.props;
+---
+
+<Base
+  title={`${name} | ${site.name}`}
+  description={seoDescription ?? description}
+  graph={graph}
+  image={image}
+  imageAlt={imageAlt}
+>
+  <Sidebar active={section} />
+  <div class="main-content detail-page">
+    <main>
+      <article class="container">
+        <slot name="eyebrow" />
+        <h1>{name}<slot name="badge" /></h1>
+        <p class="detail-lead">{description}</p>
+        <slot name="image" />
+        {details?.split(/\n+/).map((paragraph) => <p>{paragraph}</p>)}
+        <slot />
+      </article>
+    </main>
+    <Footer />
+  </div>
+</Base>

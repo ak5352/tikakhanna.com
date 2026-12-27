@@ -1,0 +1,27 @@
+title: Experience
+
+# Shown in this order. "current" and "type: education" also feed the structured data for search engines.
+items:
+  - dates: 2026 - Present
+    organization: Google
+    role: Software Engineer
+    current: true
+  - dates: 2024 - 2026
+    organization: Google
+    role: Site Reliability Engineer
+  - dates: 2022 - 2024
+    organization: Google
+    role: Product Solutions Engineer
+  - dates: 2019 - 2022
+    organization: Morgan Stanley
+    role: Software Engineer
+  - dates: Summer 2017 & 2018
+    organization: Ernst & Young
+    role: Digital Financial Services Intern
+  - dates: Summer 2016
+    organization: Xelpmoc Design & Tech
+    role: Web Development Intern
+  - dates: 2015 - 2019
+    organization: New York University
+    role: Bachelor of Arts in Computer Science with minors in Game Development and Applications and Web Programming
+    type: education

@@ -1,0 +1,38 @@
+---
+import { courses } from '../content';
+import CourseProvider from './CourseProvider.astro';
+import Icon from './Icon.astro';
+---
+
+<section class="courses" id="courses">
+  <div class="container">
+    <h2 class="section-title fade-in">Courses</h2>
+    <div class="card-grid">
+      {
+        courses.map((course) => {
+          const page = `/courses/${course.slug}/`;
+          const [label, href] = course.works.length > 0
+            ? ['Coursework', `${page}#coursework`]
+            : ['About this course', page];
+          return (
+            <article class="card fade-in">
+              <div class="card-body">
+                <CourseProvider course={course} />
+                <h3>
+                  <a href={page}>{course.name}</a>
+                </h3>
+                <p>{course.description}</p>
+                <div class="links">
+                  <a class="button" href={href} aria-label={`${label}, ${course.name}`}>
+                    {label}
+                    <Icon name="arrow-right" />
+                  </a>
+                </div>
+              </div>
+            </article>
+          );
+        })
+      }
+    </div>
+  </div>
+</section>
