@@ -1,10 +1,12 @@
 ---
 import { Image } from 'astro:assets';
 import { projects } from '../content';
+import Hills from './Hills.astro';
 import ProjectLinks from './ProjectLinks.astro';
 ---
 
 <section class="projects" id="projects">
+  <Hills shape={0} />
   <div class="container">
     <h2 class="section-title fade-in">Projects</h2>
     <div class="card-grid">

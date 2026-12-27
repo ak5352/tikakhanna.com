@@ -16,6 +16,10 @@ const avatar = new URL('/avatar.png', Astro.site).href;
 ---
 
 <Base title={site.seo.title} description={site.seo.description} graph={homeGraph(home, avatar)}>
+  <div class="sky" aria-hidden="true">
+    <i data-scroll="-0.12" data-repeat="420"></i>
+    <i data-scroll="-0.3" data-repeat="420"></i>
+  </div>
   <Sidebar />
   <div class="main-content">
     <main>

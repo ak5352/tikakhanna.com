@@ -26,6 +26,34 @@ roles:
   - Archive Explorer
   - Bass Guitarist in Training
 
+# The cat at the top of the page says one of these at random when it's clicked. About 20 characters fit on a phone.
+catSays:
+  - Meow!
+  - Mrrrp?
+  - Purrrrrr...
+  - Mew mew mew.
+  - Prrrt!
+  - Mrow?
+  - Meow meow. Meow.
+  - Nya~
+  - Mrrrow, tea please.
+  - Hisss! Just kidding.
+  - Mew. More chin rubs.
+  - Zzz... mrrp?
+
+# The same for the cauldrons in the menu and at the bottom of the page, which also shake
+cauldronSays:
+  - Bubble bubble
+  - Boil boil
+  - Ouch!
+  - Toil and trouble
+  - Hey, I'm brewing!
+  - Needs more newt
+  - Blub blub blub
+  - Careful, it's hot!
+  - Is it tea yet?
+  - Stop shaking me!
+
 about:
   title: About Me
   greeting: Hello! My name is Avantika Khanna, though I go by Tika.

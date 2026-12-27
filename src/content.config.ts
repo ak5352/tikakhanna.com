@@ -17,6 +17,8 @@ const site = defineCollection({
       location: z.object({ city: z.string(), countryCode: z.string().length(2) }),
       avatars: z.array(image()).min(1),
       roles: z.array(z.string()).min(1),
+      catSays: z.array(z.string()).min(1),
+      cauldronSays: z.array(z.string()).min(1),
       about: z.object({ title: z.string(), greeting: z.string(), text: z.string() }),
       links: z.array(z.object({ label: z.string(), icon: z.string(), url: z.url() })),
       contactEmail: z.email(),

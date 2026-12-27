@@ -18,7 +18,7 @@ The site opens at http://localhost:4321 and updates as files are saved. `npm run
 
 | File | What it holds |
 | --- | --- |
-| [src/content/site.yaml](src/content/site.yaml) | Name, avatars, roles, about text, social links, page title and description |
+| [src/content/site.yaml](src/content/site.yaml) | Name, avatars, roles, what the cat and the cauldrons say, about text, social links, page title and description |
 | [src/content/passions.yaml](src/content/passions.yaml) | Passions with their icons |
 | [src/content/experience.yaml](src/content/experience.yaml) | The timeline, in the order it is shown |
 | [src/content/courses](src/content/courses) | Courses with the works done on them, with a file per course |

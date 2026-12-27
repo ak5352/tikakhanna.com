@@ -1,0 +1,25 @@
+---
+import { site } from '../content';
+---
+
+<div class="cauldron" data-says={JSON.stringify(site.cauldronSays)}>
+  <span class="speech" role="status"></span>
+  <button type="button" aria-label="Shake the cauldron">
+    <svg viewBox="0 0 120 110" aria-hidden="true">
+      <g fill="#8fe9c0">
+        <circle class="bubble" cx="46" cy="40" r="5"></circle>
+        <circle class="bubble" cx="62" cy="40" r="7"></circle>
+        <circle class="bubble" cx="76" cy="40" r="4"></circle>
+      </g>
+      <path d="M34 96l-6 10M86 96l6 10" stroke="#3a2a63" stroke-width="7" stroke-linecap="round"></path>
+      <path d="M20 52C8 80 26 102 60 102S112 80 100 52z" fill="#3a2a63"></path>
+      <path d="M88 60C94 80 84 94 66 101C96 100 110 78 100 52z" fill="#2c1f4e"></path>
+      <ellipse cx="60" cy="50" rx="46" ry="11" fill="#50398a"></ellipse>
+      <ellipse cx="60" cy="50" rx="38" ry="7" fill="#8fe9c0"></ellipse>
+      <ellipse cx="48" cy="49" rx="9" ry="2" fill="#d3ffe9"></ellipse>
+      <g fill="#ffb3dc"><circle cx="50" cy="76" r="4"></circle><circle cx="70" cy="76" r="4"></circle></g>
+      <g fill="#fff"><circle cx="46" cy="70" r="2.600"></circle><circle cx="74" cy="70" r="2.600"></circle></g>
+      <path d="M56 74q4 4 8 0" fill="none" stroke="#fff" stroke-width="2.200" stroke-linecap="round"></path>
+    </svg>
+  </button>
+</div>

@@ -1,0 +1,99 @@
+---
+import { site } from '../content';
+
+// data-scroll and data-mouse set the parallax, see main.js. What stands on the ground moves with it.
+// [left %, top %, delay in seconds, size]
+const stars = [
+  [6, 12, 0, 1], [14, 34, 1.4, 0.7], [21, 8, 2.2, 0.7], [27, 24, 0.8, 1], [9, 55, 2.8, 0.7], [35, 6, 1.1, 0.7],
+  [64, 7, 0.4, 0.7], [71, 20, 1.9, 1], [79, 9, 2.6, 0.7], [89, 24, 0.6, 0.7], [93, 14, 1.6, 1], [95, 48, 2.3, 0.7],
+  [77, 44, 3, 0.7], [18, 47, 0.2, 0.7],
+];
+---
+
+<div class="night" aria-hidden="true">
+  {stars.map(([x, y, delay, size]) => <i class="star" data-scroll={size === 1 ? 0.35 : 0.5} data-mouse={size === 1 ? -14 : -6} style={`left:${x}%;top:${y}%;--delay:${delay}s;--size:${size}`} />)}
+
+  {[1, 2, 3].map((n) => (
+    <svg class={`bat bat-${n}`} data-scroll={-0.1 * (4 - n)} data-mouse={-12 * (4 - n)} viewBox="0 0 64 32">
+      <path
+        fill="#120b22"
+        d="M32 12l-4-7-2 6C20 4 10 3 1 6c5 3 7 7 7 12 4-3 8-3 11 1 3-3 7-2 9 2l4 8 4-8c2-4 6-5 9-2 3-4 7-4 11-1 0-5 2-9 7-12-9-3-19-2-25 5l-2-6z"
+      />
+      <g fill="#ffd15c"><circle cx="29.500" cy="13" r="1.400" /><circle cx="34.500" cy="13" r="1.400" /></g>
+    </svg>
+  ))}
+
+  <svg class="hills" data-scroll="0.36" data-mouse="-6" viewBox="0 0 1440 300" preserveAspectRatio="none">
+    <path fill="#4a2f7c" d="M0 130C160 60 330 70 520 130S900 190 1080 110S1350 70 1440 100V300H0z" />
+  </svg>
+  <svg class="hills" data-scroll="0.22" data-mouse="-12" viewBox="0 0 1440 300" preserveAspectRatio="none">
+    <path fill="#342159" d="M0 190C190 120 360 150 560 196S980 230 1140 164S1370 150 1440 170V300H0z" />
+  </svg>
+
+  <svg class="pines" data-scroll="0.1" data-mouse="-20" viewBox="0 0 240 200">
+    {[[0, 40, 1], [66, 0, 1.25], [150, 60, 0.85]].map(([x, y, scale]) => (
+      <g transform={`translate(${x} ${y}) scale(${scale})`}>
+        <path fill="#1c1238" d="M31 120h10v40H31z" />
+        <path
+          fill="#251848"
+          d="M36 0C40 14 48 26 58 36C54 38 50 38 46 38C50 54 58 66 68 76C62 79 56 79 50 78C54 96 62 110 72 122C48 132 24 132 0 122C10 110 18 96 22 78C16 79 10 79 4 76C14 66 22 54 26 38C22 38 18 38 14 36C24 26 32 14 36 0z"
+        />
+      </g>
+    ))}
+  </svg>
+
+  <svg class="ground" data-mouse="-34" viewBox="0 0 1440 120" preserveAspectRatio="none">
+    <path fill="#1a1230" d="M0 44C220 4 420 12 660 44S1160 74 1440 24V120H0z" />
+  </svg>
+
+  <svg class="cottage" data-mouse="-34" viewBox="0 0 230 250">
+    <g class="smoke" fill="#cbb8ff">
+      <circle cx="172" cy="58" r="8" /><circle cx="178" cy="40" r="6" /><circle cx="172" cy="25" r="4.500" />
+    </g>
+    <path fill="#6b4a8f" d="M160 66h24l-2 54h-20z" />
+    <path fill="#8462ab" d="M156 62h32v10h-32z" />
+    <path fill="#7d5c9f" d="M42 146l8 104h130l8-104z" />
+    <path fill="#694b8a" d="M150 146l-6 104h36l8-104z" />
+    <path
+      fill="#5b3fa3"
+      d="M4 150C44 136 70 104 88 66C98 42 112 16 146 10C156 8 162 18 154 22C142 22 134 32 138 50C150 96 186 134 226 150C168 166 60 166 4 150z"
+    />
+    <path fill="#472f86" d="M138 50C150 96 186 134 226 150C200 157 166 161 134 162C142 126 134 86 138 50z" />
+    <path fill="#ff9ed2" d="M50 126C94 140 146 140 186 124L200 137C150 153 84 154 34 139z" />
+    <path fill="#4a2d4f" d="M96 250v-46a21 21 0 0 1 42 0v46z" />
+    <path fill="#9a5a4e" d="M101 250v-45a16 16 0 0 1 32 0v45z" />
+    <circle cx="127" cy="226" r="2.600" fill="#ffd15c" />
+    <path fill="#ffd15c" d="M119 197a7 7 0 1 0 4 12a8 8 0 0 1-4-12z" />
+    <g class="window">
+      <circle cx="73" cy="196" r="15" fill="#4a2d4f" /><circle cx="73" cy="196" r="11.500" fill="#ffd98a" />
+      <path d="M73 184v24M61 196h24" stroke="#4a2d4f" stroke-width="3" />
+      <circle cx="161" cy="196" r="15" fill="#4a2d4f" /><circle cx="161" cy="196" r="11.500" fill="#ffd98a" />
+      <path d="M161 184v24M149 196h24" stroke="#4a2d4f" stroke-width="3" />
+      <circle cx="117" cy="96" r="11" fill="#472f86" /><circle cx="117" cy="96" r="7.500" fill="#ffd98a" />
+    </g>
+    <path fill="#1a1230" d="M8 250l-6-15 9 9 3-17 5 16 8-10-4 17zM196 250l-5-13 8 7 4-15 5 15 8-9-4 15z" />
+    <path fill="#1a1230" d="M-200 292C-90 290 -50 246 26 246H204C280 246 320 290 430 292V310H-200z" />
+    <g fill="#3a2a63"><ellipse cx="117" cy="251" rx="19" ry="4" /><ellipse cx="111" cy="262" rx="15" ry="4" /><ellipse cx="121" cy="274" rx="17" ry="4.500" /></g>
+  </svg>
+
+  <svg class="mushrooms" data-mouse="-34" viewBox="0 0 120 80">
+    <path fill="#f4e6ff" d="M34 40h16l3 38H31zM84 54h11l2 24H82z" />
+    <path fill="#ff8cc8" d="M8 44C10 18 26 6 42 6S74 18 76 44C56 52 28 52 8 44z" />
+    <path fill="#c79bff" d="M66 58C68 42 78 34 90 34S112 42 114 58C100 64 80 64 66 58z" />
+    <g fill="#fff"><circle cx="30" cy="24" r="5" /><circle cx="50" cy="18" r="3.500" /><circle cx="58" cy="34" r="5" /><circle cx="84" cy="46" r="3" /><circle cx="98" cy="50" r="3.500" /></g>
+  </svg>
+</div>
+
+<div class="cat" data-mouse="-34" data-says={JSON.stringify(site.catSays)}>
+  <span class="speech" role="status"></span>
+  <button type="button" aria-label="Talk to the cat">
+    <svg viewBox="0 0 110 110">
+      <path class="tail" fill="none" stroke="#0e0819" stroke-width="9" stroke-linecap="round" d="M66 100C96 104 104 84 92 70C86 62 94 54 100 58" />
+      <path fill="#0e0819" d="M20 106C12 82 22 66 32 58C20 50 16 34 20 10C28 14 34 18 38 24C44 22 52 22 58 24C62 18 68 14 76 10C80 34 76 50 64 58C76 68 82 86 76 106z" />
+      <g fill="#ffd15c"><ellipse cx="37" cy="41" rx="6" ry="6.500" /><ellipse cx="59" cy="41" rx="6" ry="6.500" /></g>
+      <g fill="#0e0819"><ellipse cx="38" cy="41" rx="2.400" ry="5.200" /><ellipse cx="58" cy="41" rx="2.400" ry="5.200" /></g>
+      <path fill="#ff9ed2" d="M45.500 49h5l-2.500 3.200zM24 18l7 7-6 6zM72 18l-7 7 6 6z" />
+      <path fill="#8f74e0" d="M31 60c10 6 24 6 34 0l1 6c-11 6-25 6-36 0z" /><circle cx="48" cy="69" r="4.500" fill="#ffd15c" />
+    </svg>
+  </button>
+</div>

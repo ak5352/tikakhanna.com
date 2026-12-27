@@ -12,5 +12,23 @@ export default defineConfig({
       subsets: ['latin', 'latin-ext'],
       fallbacks: ['sans-serif'],
     },
+    {
+      name: 'Jersey 15',
+      cssVariable: '--font-pixel',
+      provider: fontProviders.fontsource(),
+      weights: [400],
+      styles: ['normal'],
+      subsets: ['latin', 'latin-ext'],
+      fallbacks: ['sans-serif'],
+    },
+    {
+      name: 'Mystery Quest',
+      cssVariable: '--font-witchy',
+      provider: fontProviders.fontsource(),
+      weights: [400],
+      styles: ['normal'],
+      subsets: ['latin', 'latin-ext'],
+      fallbacks: ['sans-serif'],
+    },
   ],
 });

@@ -114,3 +114,99 @@ updateActiveNav();
   // Start after the fadeInUp animation completes
   setTimeout(tick, 1400);
 })();
+
+// Parallax. data-scroll is the share of the scroll that a layer moves by, data-mouse its shift in px with the
+// mouse at the edge of the window, and data-repeat the height of a tiled layer, which wraps around. data-drift is a
+// share of the distance to a line at 70% of the window's height, for layers further down the page.
+(function() {
+  const layers = [...document.querySelectorAll('[data-scroll], [data-mouse], [data-drift]')].map(el => ({
+    el,
+    scroll: Number(el.dataset.scroll ?? 0),
+    mouse: Number(el.dataset.mouse ?? 0),
+    repeat: Number(el.dataset.repeat ?? Infinity),
+    drift: Number(el.dataset.drift ?? 0)
+  }));
+  if (!layers.length) return;
+
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let target = 0;
+  let mouse = 0;
+  let frame = 0;
+
+  function draw() {
+    frame = 0;
+    const scrollY = reduced.matches ? 0 : window.scrollY;
+    if (reduced.matches) target = 0;
+    mouse += (target - mouse) * 0.08;
+    if (Math.abs(target - mouse) < 0.002) mouse = target;
+    // translate and not transform, which the CSS animations use
+    // Read before the writes below, to lay the page out once per frame
+    const distances = layers.map(({ el, drift }) => drift && !reduced.matches
+      ? el.parentElement.getBoundingClientRect().top - window.innerHeight * 0.7
+      : 0);
+    layers.forEach(({ el, scroll, mouse: shift, repeat, drift }, i) => {
+      const y = ((scrollY * scroll) % repeat) + Math.max(-50, Math.min(50, distances[i] * drift));
+      el.style.translate = `${(mouse * shift).toFixed(1)}px ${y.toFixed(1)}px`;
+    });
+    if (mouse !== target) schedule();
+  }
+
+  function schedule() {
+    frame ||= requestAnimationFrame(draw);
+  }
+
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', schedule);
+  window.addEventListener('pointermove', event => {
+    if (event.pointerType !== 'mouse') return;
+    target = (event.clientX / window.innerWidth) * 2 - 1;
+    schedule();
+  });
+  reduced.addEventListener('change', schedule);
+  schedule();
+})();
+
+// The cat and the cauldrons say a random line when clicked, and a different one than the time before
+const stillMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const cat = document.querySelector('.cat');
+const cauldrons = document.querySelectorAll('.cauldron');
+
+function onClick(speaker, move) {
+  const speech = speaker.querySelector('.speech');
+  const says = JSON.parse(speaker.dataset.says);
+  let timer;
+
+  speaker.querySelector('button').addEventListener('click', () => {
+    const others = says.filter(line => line !== speech.textContent);
+    speech.textContent = others[Math.floor(Math.random() * others.length)] ?? says[0];
+    speech.classList.add('visible');
+    clearTimeout(timer);
+    timer = setTimeout(() => speech.classList.remove('visible'), 2600);
+    if (!stillMotion.matches) move();
+  });
+}
+
+// Swings the pot, with its bubbles at five times their speed
+function shake(cauldron) {
+  const pot = cauldron.querySelector('svg');
+  const bubbles = [...pot.querySelectorAll('.bubble')].flatMap(bubble => bubble.getAnimations());
+  pot.getAnimations().forEach(animation => animation.cancel());
+  bubbles.forEach(animation => animation.updatePlaybackRate(5));
+  const swing = [0, -9, 8, -8, 7, -5, 4, -2, 0];
+  pot.animate(
+    swing.map(degrees => ({ transform: `translateX(${degrees / 2}px) rotate(${degrees}deg)` })),
+    { duration: 700, easing: 'ease-in-out' }
+  ).onfinish = () => bubbles.forEach(animation => animation.updatePlaybackRate(1));
+}
+
+cauldrons.forEach(cauldron => onClick(cauldron, () => shake(cauldron)));
+
+if (cat) {
+  onClick(cat, () => {
+    cauldrons.forEach(shake);
+    cat.querySelector('svg').animate(
+      [{ transform: 'none' }, { transform: 'translateY(-12px) scale(0.96, 1.05)' }, { transform: 'scale(1.05, 0.94)' }, { transform: 'none' }],
+      { duration: 380, easing: 'ease-out' }
+    );
+  });
+}

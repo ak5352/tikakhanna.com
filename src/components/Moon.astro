@@ -1,0 +1,17 @@
+---
+interface Props {
+  /** Lit share of the disc, from 0 for a new moon to 1 for a full one. */
+  lit: number;
+}
+
+const { lit } = Astro.props;
+
+// The right half circle, closed by the terminator, an ellipse that bulges left past half
+const rx = (10 * Math.abs(1 - 2 * lit)).toFixed(2);
+const path = `M14 4a10 10 0 0 1 0 20A${rx} 10 0 0 ${lit > 0.5 ? 1 : 0} 14 4z`;
+---
+
+<svg class="moon" viewBox="0 0 28 28" aria-hidden="true">
+  <circle cx="14" cy="14" r="12.5" fill="#1a1230" stroke="#8f74e0" stroke-width="2"></circle>
+  <path d={path} fill="#ffe2a0"></path>
+</svg>

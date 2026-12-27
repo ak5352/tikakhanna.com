@@ -1,14 +1,21 @@
 ---
 import { experience } from '../content';
+import Hills from './Hills.astro';
+import Moon from './Moon.astro';
+
+// The oldest item gets a thin crescent and the newest a full moon.
+const phase = (index: number) => 1 - (index / experience.items.length) * 0.95;
 ---
 
 <section class="experience" id="experience">
+  <Hills shape={1} />
   <div class="container">
     <h2 class="section-title fade-in">{experience.title}</h2>
     <div class="timeline">
       {
-        experience.items.map(({ dates, organization, role }) => (
+        experience.items.map(({ dates, organization, role }, index) => (
           <div class="timeline-item">
+            <Moon lit={phase(index)} />
             <div class="timeline-content">
               <div class="timeline-date">{dates}</div>
               <h3 class="timeline-title">{organization}</h3>

@@ -25,6 +25,7 @@ const { analyticsId } = site.seo;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="theme-color" content="#1a1230" />
     <meta name="author" content={site.fullName} />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <link rel="canonical" href={canonical} />
@@ -60,6 +61,8 @@ const { analyticsId } = site.seo;
         { subset: 'latin', weight: 700 },
       ]}
     />
+    <Font cssVariable="--font-pixel" preload={[{ subset: 'latin', weight: 400 }]} />
+    <Font cssVariable="--font-witchy" preload={[{ subset: 'latin', weight: 400 }]} />
 
     <script is:inline>
       document.documentElement.classList.add('js');

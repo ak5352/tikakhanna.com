@@ -1,7 +1,11 @@
 ---
 import { site } from '../content';
+import Cauldron from './Cauldron.astro';
+import Hills from './Hills.astro';
 ---
 
 <footer class="footer">
+  <Hills shape={1} />
+  <Cauldron />
   <p>&copy; {site.name}. All rights reserved.</p>
 </footer>

@@ -1,9 +1,11 @@
 ---
 import { Image } from 'astro:assets';
 import { passions } from '../content';
+import Hills from './Hills.astro';
 ---
 
 <section class="passions" id="passions">
+  <Hills shape={0} />
   <div class="container">
     <h2 class="section-title fade-in">{passions.title}</h2>
     <div class="passions-grid">

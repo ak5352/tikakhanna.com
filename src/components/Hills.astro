@@ -1,0 +1,21 @@
+---
+interface Props {
+  /** Picks one of the outlines, so that two neighbors differ. */
+  shape: number;
+}
+
+// Outlines of the far and the near hills in a box of 1440 x 170. The section starts at 110, and the rest of the
+// near hills covers the far ones when the parallax lifts them.
+const shapes = [
+  ['M0 62C180 8 380 6 600 50S1010 92 1200 44S1390 14 1440 22', 'M0 96C240 40 460 52 700 84S1160 106 1440 58'],
+  ['M0 26C160 4 330 30 520 60S900 74 1090 30S1340 4 1440 34', 'M0 60C200 104 420 108 680 80S1140 34 1440 92'],
+  ['M0 70C140 70 260 14 460 12S820 74 1010 72S1300 18 1440 12', 'M0 78C180 36 340 38 560 74S980 112 1160 84S1370 52 1440 60'],
+];
+
+const [far, near] = shapes[Astro.props.shape % shapes.length];
+---
+
+<div class="land" aria-hidden="true">
+  <svg class="far" data-drift="0.07" viewBox="0 0 1440 170" preserveAspectRatio="none"><path d={`${far}V170H0z`}></path></svg>
+  <svg class="near" viewBox="0 0 1440 170" preserveAspectRatio="none"><path d={`${near}V170H0z`}></path></svg>
+</div>
