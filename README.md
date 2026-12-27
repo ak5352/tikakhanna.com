@@ -50,8 +50,8 @@ is shared with `public/og.png`, at 1200 by 630 pixels, and a project page with i
 
 ## Deploying
 
-A push to `main` calls [deploy.php](deploy.php) on the DreamHost server through a webhook. It pulls `main`, installs
-Node and the packages in the site's folder when they are missing or have changed, builds the site and copies it to the
-web root. When a build fails, the site stays as it was. Its last output is at https://tikakhanna.com/deploy.php?log.
+Run `npm run build` before a commit and commit the `dist` folder with the change. A push to `main` calls
+[deploy.php](deploy.php) on the DreamHost server through a webhook, which pulls `main` and copies `dist` to the web root.
+The site isn't built on the server, because Node crashes there when a web request starts it.
 
 [A workflow](.github/workflows/deploy.yml) also builds the site for GitHub Pages.
