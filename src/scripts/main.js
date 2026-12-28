@@ -210,3 +210,51 @@ if (cat) {
     );
   });
 }
+
+// Image viewer. A picture opens at the size that fits the window, and a click on it toggles the size of the file.
+const viewer = document.querySelector('.viewer');
+
+if (viewer) {
+  const stage = viewer.querySelector('.viewer-stage');
+  const image = stage.appendChild(new Image());
+
+  function updateCursor() {
+    image.classList.toggle('can-grow', image.style.getPropertyValue('--w') > image.offsetWidth * 1.1);
+  }
+
+  document.querySelectorAll('.zoom').forEach(link => {
+    link.addEventListener('click', event => {
+      // Cmd, Ctrl and Shift open the file in a new tab or window
+      if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+      event.preventDefault();
+      const thumbnail = link.querySelector('img');
+      image.classList.remove('full');
+      image.style.setProperty('--w', link.dataset.width);
+      image.style.setProperty('--h', link.dataset.height);
+      // Shown until the file has loaded
+      image.style.backgroundImage = `url("${thumbnail.currentSrc}")`;
+      image.src = link.href;
+      image.alt = thumbnail.alt;
+      viewer.showModal();
+      updateCursor();
+    });
+  });
+
+  image.addEventListener('click', event => {
+    if (!image.matches('.full, .can-grow')) return viewer.close();
+    const box = image.getBoundingClientRect();
+    const x = (event.clientX - box.left) / box.width;
+    const y = (event.clientY - box.top) / box.height;
+    if (image.classList.toggle('full')) {
+      stage.scrollTo(x * image.offsetWidth - stage.clientWidth / 2, y * image.offsetHeight - stage.clientHeight / 2);
+    } else {
+      updateCursor();
+    }
+  });
+
+  stage.addEventListener('click', event => {
+    if (event.target === stage) viewer.close();
+  });
+  viewer.querySelector('.viewer-close').addEventListener('click', () => viewer.close());
+  window.addEventListener('resize', updateCursor);
+}

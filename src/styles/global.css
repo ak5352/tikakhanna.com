@@ -897,10 +897,15 @@ section {
 }
 
 .project-image {
+  display: block;
+  border-bottom: 3px solid var(--line);
+}
+
+.project-image img {
+  display: block;
   width: 100%;
   aspect-ratio: 16 / 9;
   object-fit: cover;
-  border-bottom: 3px solid var(--line);
 }
 
 .card-body {
@@ -1043,10 +1048,49 @@ section {
 }
 
 .detail-image {
+  margin-bottom: 34px;
+}
+
+.zoom {
+  position: relative;
+  display: block;
+  box-shadow: var(--frame);
+  cursor: zoom-in;
+  transition: box-shadow 0.2s;
+}
+
+.zoom:hover,
+.zoom:focus-visible {
+  --frame-color: var(--gold);
+}
+
+.zoom img {
   display: block;
   width: 100%;
-  margin-bottom: 34px;
-  box-shadow: var(--frame);
+}
+
+.zoom-hint {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  background: var(--night-900);
+  color: var(--lilac);
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.zoom-hint .icon {
+  width: 22px;
+  height: 22px;
+}
+
+.zoom:hover .zoom-hint,
+.zoom:focus-visible .zoom-hint {
+  background: var(--gold);
+  color: var(--night-900);
 }
 
 .screenshots {
@@ -1056,10 +1100,83 @@ section {
   margin-top: 28px;
 }
 
-.screenshots img {
-  display: block;
+/* ===== Image viewer ===== */
+.viewer {
+  position: fixed;
+  inset: 0;
   width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  border: 0;
+  background: rgba(18, 11, 34, 0.94);
+}
+
+.viewer::backdrop {
+  background: none;
+}
+
+.viewer[open] {
+  animation: viewer-in 0.2s ease-out;
+}
+
+@keyframes viewer-in {
+  from { opacity: 0; }
+}
+
+html:has(.viewer[open]) {
+  overflow: hidden;
+}
+
+.viewer-stage {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+/* --w and --h are the size of the file in px, set in main.js */
+.viewer-stage img {
+  --gap: 70px;
+  flex: none;
+  width: min(100vw - 2 * var(--gap), 1px * var(--w), (100dvh - 2 * var(--gap)) * var(--w) / var(--h));
+  max-width: none;
+  aspect-ratio: var(--w) / var(--h);
+  margin: auto;
+  background: center / 100% 100% no-repeat;
+  cursor: zoom-out;
+}
+
+.viewer-stage img.can-grow {
+  cursor: zoom-in;
+}
+
+.viewer-stage img.full {
+  width: calc(1px * var(--w));
+  cursor: zoom-out;
+}
+
+.viewer-close {
+  position: absolute;
+  z-index: 1;
+  top: 18px;
+  right: 24px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: var(--night-600);
   box-shadow: var(--frame);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.viewer-close:hover {
+  --frame-color: #c98f2e;
+  background: var(--gold);
+  color: var(--night-900);
 }
 
 .detail-page .tags {
@@ -1323,6 +1440,10 @@ section {
 
   .screenshots {
     grid-template-columns: 1fr;
+  }
+
+  .viewer-stage img {
+    --gap: 12px;
   }
 
   .passions-grid {

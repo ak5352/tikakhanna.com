@@ -31,7 +31,7 @@ page.
 
 `url` adds a Visit link and `repo` a link to the source code. `contact` adds a link with a text such as "Get in touch to
 play", which opens an email to the `contactEmail` in `site.yaml`. `image` is the picture on the card and at the top of
-the page, and `screenshots` lists more pictures for the page. `draft: true` shows the project in `npm run dev` without
+the page, and `screenshots` lists more pictures for the page. They open enlarged when clicked. `draft: true` shows the project in `npm run dev` without
 putting it on the built site. Projects are sorted by date with the newest at the top, and the section is hidden when
 there are none.
 

@@ -1,0 +1,31 @@
+---
+import type { ImageMetadata } from 'astro';
+import { getImage, Image } from 'astro:assets';
+import Icon from './Icon.astro';
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  widths: number[];
+  sizes: string;
+  /** Loads the image at once, for the one at the top of a page. */
+  eager?: boolean;
+  class?: string;
+}
+
+const { src, alt, widths, sizes, eager = false, class: className } = Astro.props;
+const full = await getImage({ src, width: src.width, height: src.height });
+---
+
+{/* Opens in ImageViewer, or as a plain picture without JavaScript */}
+<a class:list={['zoom', className]} href={full.src} data-width={src.width} data-height={src.height} aria-haspopup="dialog">
+  <Image
+    src={src}
+    alt={alt}
+    widths={[...widths, src.width]}
+    sizes={sizes}
+    loading={eager ? 'eager' : 'lazy'}
+    fetchpriority={eager ? 'high' : 'auto'}
+  />
+  <span class="zoom-hint"><Icon name="zoom-in" /></span>
+</a>

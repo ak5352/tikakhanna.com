@@ -16,13 +16,10 @@ import ProjectLinks from './ProjectLinks.astro';
           return (
             <article class="card fade-in">
               {image && (
-                <Image
-                  class="project-image"
-                  src={image}
-                  alt={imageAlt ?? ''}
-                  widths={[400, 800]}
-                  sizes="(max-width: 768px) 100vw, 400px"
-                />
+                /* Skipped by the Tab key, since the title below is the same link */
+                <a class="project-image" href={`/projects/${slug}/`} tabindex="-1">
+                  <Image src={image} alt={imageAlt ?? name} widths={[400, 800]} sizes="(max-width: 768px) 100vw, 400px" />
+                </a>
               )}
               <div class="card-body">
                 <h3>

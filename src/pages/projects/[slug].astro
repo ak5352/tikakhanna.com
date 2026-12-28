@@ -1,6 +1,8 @@
 ---
-import { getImage, Image } from 'astro:assets';
+import { getImage } from 'astro:assets';
+import ImageViewer from '../../components/ImageViewer.astro';
 import ProjectLinks from '../../components/ProjectLinks.astro';
+import ZoomImage from '../../components/ZoomImage.astro';
 import { projects, type Project } from '../../content';
 import Detail from '../../layouts/Detail.astro';
 import { projectGraph } from '../../schema';
@@ -38,15 +40,14 @@ const previewUrl = preview && new URL(preview.src, Astro.site).href;
   {draft && <span slot="badge" class="draft">Draft</span>}
   {
     image && (
-      <Image
+      <ZoomImage
         slot="image"
         class="detail-image"
         src={image}
         alt={imageAlt ?? ''}
-        widths={[480, 800, 1200, image.width]}
+        widths={[480, 800, 1200]}
         sizes="(max-width: 768px) 100vw, 860px"
-        loading="eager"
-        fetchpriority="high"
+        eager
       />
     )
   }
@@ -54,7 +55,7 @@ const previewUrl = preview && new URL(preview.src, Astro.site).href;
     screenshots.length > 0 && (
       <div class="screenshots">
         {screenshots.map((shot) => (
-          <Image src={shot.image} alt={shot.alt} widths={[480, 800, shot.image.width]} sizes="(max-width: 768px) 100vw, 420px" />
+          <ZoomImage src={shot.image} alt={shot.alt} widths={[480, 800]} sizes="(max-width: 768px) 100vw, 420px" />
         ))}
       </div>
     )
@@ -69,4 +70,5 @@ const previewUrl = preview && new URL(preview.src, Astro.site).href;
     )
   }
   <ProjectLinks project={project} />
+  <ImageViewer />
 </Detail>
