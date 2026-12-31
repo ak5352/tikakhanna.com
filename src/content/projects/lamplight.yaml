@@ -28,9 +28,11 @@ details: >-
 
 image: ../../assets/lamplight/village.png
 imageAlt: A tall man in a long coat lights a street lamp in a snowy village at night, watched by the shadow, a girl and a moth
+video: /lamplight-trailer.mp4
+videoPoster: ../../assets/lamplight/title-card.png
 screenshots:
-  - image: ../../assets/lamplight/title.png
-    alt: The title screen, with a shadow walking through the snow in front of a house with a lit window
+  - image: ../../assets/lamplight/village.png
+    alt: A tall man in a long coat lights a street lamp in a snowy village at night, watched by the shadow, a girl and a moth
   - image: ../../assets/lamplight/garden.png
     alt: The frozen garden, where a girl called Wren says she isn't allowed out when it snows
   - image: ../../assets/lamplight/choice.png

@@ -1051,6 +1051,14 @@ section {
   margin-bottom: 34px;
 }
 
+.detail-video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: var(--night-900);
+  box-shadow: var(--frame);
+}
+
 .zoom {
   position: relative;
   display: block;

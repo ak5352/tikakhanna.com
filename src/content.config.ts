@@ -96,6 +96,8 @@ const projects = defineCollection({
       tags: z.array(z.string()).default([]),
       image: image().optional(),
       imageAlt: z.string().optional(),
+      video: z.string().optional(),
+      videoPoster: image().optional(),
       screenshots: z.array(z.object({ image: image(), alt: z.string() })).default([]),
       url: z.url().optional(),
       repo: z.url().optional(),
