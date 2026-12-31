@@ -26,10 +26,11 @@ details: >-
 
   The game is still being made and isn't open to the public yet. Get in touch if you'd like to play it.
 
-image: ../../assets/lamplight/village.png
-imageAlt: A tall man in a long coat lights a street lamp in a snowy village at night, watched by the shadow, a girl and a moth
+image: ../../assets/lamplight/title.png
+imageAlt: >-
+  The Lamplight title, with a lit lamp for the dot of the i, beside the dark shape of a person in a red scarf with the
+  house in the snow showing through them
 video: /lamplight-trailer.mp4
-videoPoster: ../../assets/lamplight/title-card.png
 screenshots:
   - image: ../../assets/lamplight/village.png
     alt: A tall man in a long coat lights a street lamp in a snowy village at night, watched by the shadow, a girl and a moth

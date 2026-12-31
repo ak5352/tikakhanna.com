@@ -37,8 +37,9 @@ and the section is hidden when there are none.
 
 `video` puts a player at the top of the page in place of `image`, as a path to a file in `public`, such as
 `/lamplight-trailer.mp4`. Videos aren't processed by the build, so the file has to be H.264 in an MP4 already, which is
-the one format every browser plays. `videoPoster` is the still shown before it is played. `image` is still the picture
-on the card and in link previews, so it is worth keeping even when a project has a video.
+the one format every browser plays. `videoPoster` is the still shown before the video is played, and falls back to
+`image` when it is left out. `image` is still the picture on the card and in link previews, so it is worth keeping even
+when a project has a video.
 
 Courses work the same way, at addresses such as `/courses/europe-1914-1989/`, and are sorted by their `order`. `result`
 shows a result or a status, such as "Distinction" or "In Progress", beside the name of the university. The works done on
