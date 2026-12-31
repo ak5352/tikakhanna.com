@@ -31,13 +31,23 @@ imageAlt: >-
 video: /lamplight-trailer.mp4
 screenshots:
   - image: ../../assets/lamplight/village.png
-    alt: A tall man in a long coat lights a street lamp in a snowy village at night, watched by the shadow, a girl and a moth
+    alt: >-
+      A snowy village street at night. A figure in a tall hat lights a street lamp with a long pole, while a pale moth
+      and two small figures stand in the light outside a shop signed LanternS.
   - image: ../../assets/lamplight/garden.png
-    alt: The frozen garden, where a girl called Wren says she isn't allowed out when it snows
+    alt: >-
+      A snowed-in stone yard at night, with a well, bare trees and a small snowman. Two small figures stand in the
+      light of an open door, and a girl in a dialogue box says she isn't allowed out when it snows.
   - image: ../../assets/lamplight/choice.png
-    alt: A choice in the village, asking what to tell an old woman who is waiting for her son
+    alt: >-
+      A village street at night under falling snow. A dialogue box asks what you tell her and offers two replies to
+      pick between, beside the portrait of a pale figure with no face.
   - image: ../../assets/lamplight/forest.png
-    alt: A forest hung with coats, where a moth called Wick says they ran out of branches a long time ago
+    alt: >-
+      A forest where coats hang in rows from rails between the trunks, with more of them heaped below. Two small
+      figures stand in the snow with a lantern, and a moth in a dialogue box says they ran out of branches a long
+      time ago.
+
 tags:
   - Godot
   - GDScript
